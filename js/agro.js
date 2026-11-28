@@ -1,4 +1,4 @@
-/* EduBank Agro: propriedades rurais, custos, receitas e sustentabilidade (autodeclarada) */
+/* AgroBank Agro: propriedades rurais, custos, receitas e sustentabilidade (autodeclarada) */
 const PRACTICES = ['Plantio direto ou cultivo mínimo', 'Integração lavoura-pecuária-floresta', 'Reserva legal e APP regularizadas', 'Monitoramento do uso de água', 'Energia renovável'];
 
 function propForm(p) {
@@ -15,10 +15,10 @@ function propForm(p) {
 }
 
 VIEWS.agro = {
-  label: 'EduBank Agro',
+  label: 'AgroBank Agro',
   render() {
     const L = DB.data().props;
-    return `<h1>EduBank Agro</h1><p class="sub">Gestão financeira das suas propriedades rurais.</p><div class="actions"><button class="btn" id="np">Nova propriedade</button></div>
+    return `<h1>AgroBank Agro</h1><p class="sub">Gestão financeira das suas propriedades rurais.</p><div class="actions"><button class="btn" id="np">Nova propriedade</button></div>
     ${!L.length ? `<div class="card">${emptyState('Nenhuma propriedade cadastrada', 'Cadastre uma propriedade para ver custos, receita e indicadores.')}</div>` : `
     <div class="card"><h2>Custos × receita estimada</h2><div class="chart-box"><canvas id="ag"></canvas></div></div>
     <div class="grid two">${L.map((p) => { const mg = p.receita - p.custo, prod = p.ap > 0 ? Math.round(p.receita / p.ap) : 0, pa = p.at > 0 ? Math.round((p.ap / p.at) * 100) : 0, sus = Math.round(((p.prac || []).length / PRACTICES.length) * 100);
